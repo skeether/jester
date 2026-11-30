@@ -3,37 +3,84 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Lights Out</title>
+<meta name="theme-color" content="#0b0d22">
+<title>Orbit Rush</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="app">
-  <h1>LIGHTS OUT</h1>
-  <p class="sub">Turn off every light. Tapping a cell flips it and its 4 neighbours.</p>
+<div id="game">
+  <canvas id="c"></canvas>
 
-  <div id="stats">
-    <span class="stat">Moves: <b id="moves">0</b></span>
-    <span class="stat">Par: <b id="par">0</b></span>
-    <span class="stat">Best: <b id="best">-</b></span>
+  <div id="menu" class="ov">
+    <div class="panel">
+      <h1>ORBIT RUSH</h1>
+      <div class="tag">Tap to switch rings. Dodge the red. Grab gems.</div>
+      <div class="chips">
+        <span class="chip">Best <b id="mBest">0</b></span>
+        <span class="chip">Coins <b id="mCoins">0</b></span>
+        <span class="chip">Lv <b id="mLevel">1</b></span>
+      </div>
+      <div class="bar"><div id="mXp" class="fill"></div></div>
+      <button type="button" id="playBtn" class="big">PLAY</button>
+      <div class="rowb">
+        <button type="button" id="shopBtn" class="sm">SHOP</button>
+        <button type="button" id="missBtn" class="sm">MISSIONS</button>
+        <button type="button" id="sndBtn" class="sm">SOUND: ON</button>
+      </div>
+      <div id="mMiss" class="tag"></div>
+    </div>
   </div>
 
-  <div id="board"></div>
-
-  <div id="msg">&nbsp;</div>
-
-  <div class="row">
-    <button type="button" id="size3" class="size">3x3</button>
-    <button type="button" id="size4" class="size">4x4</button>
-    <button type="button" id="size5" class="size">5x5</button>
-    <button type="button" id="size6" class="size">6x6</button>
+  <div id="over" class="ov">
+    <div class="panel">
+      <div id="oTitle" class="otitle">GAME OVER</div>
+      <div id="oScore" class="oscore">0</div>
+      <div id="oMsg" class="omsg">&nbsp;</div>
+      <div class="chips">
+        <span class="chip">Best <b id="oBest">0</b></span>
+        <span class="chip">Gems <b id="oGems">0</b></span>
+        <span class="chip">Coins +<b id="oCoins">0</b></span>
+      </div>
+      <div class="lvl">Level <b id="oLvl">1</b> &nbsp; <span id="oXpTxt"></span></div>
+      <div class="bar"><div id="oXp" class="fill"></div></div>
+      <div id="oMis"></div>
+      <button type="button" id="againBtn" class="big">PLAY AGAIN</button>
+      <div class="rowb">
+        <button type="button" id="oMenuBtn" class="sm">MENU</button>
+        <button type="button" id="oShopBtn" class="sm">SHOP</button>
+      </div>
+    </div>
   </div>
-  <div class="row">
-    <button type="button" id="newBtn" class="action">New puzzle</button>
-    <button type="button" id="resetBtn" class="action">Restart</button>
-    <button type="button" id="hintBtn" class="action">Hint</button>
+
+  <div id="shop" class="ov">
+    <div class="panel">
+      <h2>SHOP</h2>
+      <div class="chips"><span class="chip">Coins <b id="sCoins">0</b></span></div>
+      <div id="shopList"></div>
+      <button type="button" id="shopBack" class="big">BACK</button>
+    </div>
+  </div>
+
+  <div id="miss" class="ov">
+    <div class="panel">
+      <h2>DAILY MISSIONS</h2>
+      <div class="tag">New missions every day. Rewards are paid automatically.</div>
+      <div id="missList"></div>
+      <div id="streakInfo" class="tag"></div>
+      <button type="button" id="missBack" class="big">BACK</button>
+    </div>
+  </div>
+
+  <div id="daily" class="ov">
+    <div class="panel">
+      <h2>DAILY REWARD</h2>
+      <div id="dStreak" class="oscore">Day 1</div>
+      <div id="dText" class="omsg"></div>
+      <button type="button" id="claimBtn" class="big">CLAIM</button>
+    </div>
   </div>
 </div>
-<noscript><p style="color:#fff;text-align:center">Please enable JavaScript to play.</p></noscript>
+<noscript><p style="color:#fff;text-align:center;position:absolute;top:40%;left:0;right:0">Please enable JavaScript to play.</p></noscript>
 <script src="game.js"></script>
 </body>
 </html>
