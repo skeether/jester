@@ -1,98 +1,239 @@
 html, body {
   margin: 0;
   padding: 0;
-  background: #14162b;
-  color: #e8e8f5;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0b0d22;
+  color: #eef0ff;
   font-family: Arial, Helvetica, sans-serif;
   -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
   -webkit-user-select: none;
   user-select: none;
 }
 
-#app {
-  max-width: 460px;
+#game {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+}
+
+#c {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  -ms-touch-action: none;
+  touch-action: none;
+}
+
+.ov {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: rgba(8, 9, 24, 0.86);
+}
+
+.panel {
+  max-width: 420px;
   margin: 0 auto;
-  padding: 12px 16px 24px 16px;
+  padding: 5% 18px 28px 18px;
   text-align: center;
 }
 
 h1 {
-  margin: 8px 0 4px 0;
+  margin: 10px 0 6px 0;
+  font-size: 40px;
+  letter-spacing: 5px;
+  color: #38e8ff;
+  text-shadow: 0 0 12px rgba(56, 232, 255, 0.7);
+}
+
+h2 {
+  margin: 10px 0 8px 0;
   font-size: 28px;
   letter-spacing: 4px;
   color: #ffd84d;
 }
 
-.sub {
-  margin: 0 0 10px 0;
+.tag {
+  margin: 6px 0 12px 0;
   font-size: 13px;
-  color: #9a9cc0;
+  color: #9a9cc8;
 }
 
-#stats {
-  margin-bottom: 10px;
-  font-size: 15px;
+.chips {
+  margin: 8px 0;
 }
 
-.stat {
+.chip {
   display: inline-block;
-  margin: 0 8px;
+  margin: 3px 4px;
+  padding: 6px 12px;
+  font-size: 14px;
+  color: #cfd2ff;
+  background: #1b1e45;
+  border-radius: 14px;
 }
 
-#board {
-  margin: 0 auto;
+.chip b {
+  color: #ffe66d;
+}
+
+.bar {
+  height: 8px;
+  margin: 6px 0 16px 0;
+  background: #1b1e45;
+  border-radius: 4px;
   overflow: hidden;
 }
 
-.cell {
-  float: left;
-  margin: 3px;
-  background: #2a2d52;
-  border-radius: 8px;
-  -webkit-transition: background-color 0.15s;
-  transition: background-color 0.15s;
+.fill {
+  width: 0;
+  height: 8px;
+  background: #38e8ff;
+  -webkit-transition: width 0.7s;
+  transition: width 0.7s;
+}
+
+button {
+  font-family: Arial, Helvetica, sans-serif;
+  border: 0;
+  color: #fff;
   cursor: pointer;
+  outline: none;
 }
 
-.cell.on {
+button.big {
+  display: block;
+  width: 100%;
+  margin: 14px 0 10px 0;
+  padding: 18px 0;
+  font-size: 26px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  background: #ff3d8b;
+  border-radius: 12px;
+  -webkit-box-shadow: 0 4px 0 #b3225f;
+  box-shadow: 0 4px 0 #b3225f;
+}
+
+button.big:active {
+  background: #e02f78;
+}
+
+button.sm {
+  margin: 4px 3px;
+  padding: 11px 12px;
+  font-size: 14px;
+  background: #2e3270;
+  border-radius: 8px;
+}
+
+button.buy {
+  padding: 10px 12px;
+  min-width: 96px;
+  font-size: 14px;
+  font-weight: bold;
+  background: #3aa86a;
+  border-radius: 8px;
+}
+
+button.buy.off {
+  background: #3a3e6a;
+  color: #8a8dbb;
+}
+
+button.buy.eq {
   background: #ffd84d;
-  -webkit-box-shadow: 0 0 14px #ffb300;
-  box-shadow: 0 0 14px #ffb300;
+  color: #14162b;
 }
 
-.cell.hint {
-  outline: 3px solid #4de1ff;
+.otitle {
+  margin-top: 14px;
+  font-size: 18px;
+  letter-spacing: 4px;
+  color: #ff6b8f;
 }
 
-#msg {
-  height: 24px;
-  margin: 12px 0 8px 0;
+.oscore {
+  font-size: 64px;
+  font-weight: bold;
+  color: #fff;
+  line-height: 1.1;
+}
+
+.omsg {
+  min-height: 22px;
+  margin-bottom: 6px;
   font-size: 17px;
   font-weight: bold;
   color: #6dff9a;
 }
 
-.row {
+.lvl {
+  margin-top: 12px;
+  font-size: 14px;
+  color: #cfd2ff;
+}
+
+.rowb {
+  margin: 6px 0;
+}
+
+.item {
   margin: 8px 0;
+  padding: 10px 12px;
+  text-align: left;
+  background: #14173a;
+  border-radius: 10px;
+  overflow: hidden;
 }
 
-button {
-  margin: 3px;
-  padding: 10px 14px;
-  font-size: 15px;
-  color: #fff;
-  background: #3a3e7a;
-  border: 0;
-  border-radius: 6px;
-  cursor: pointer;
+.item .r {
+  float: right;
+  margin-left: 8px;
 }
 
-button.action {
-  background: #5a4bd1;
-}
-
-button.size.active {
-  background: #ffd84d;
-  color: #14162b;
+.item .nm {
+  font-size: 16px;
   font-weight: bold;
+  line-height: 1.2;
+}
+
+.item .ds {
+  margin-top: 3px;
+  font-size: 12px;
+  color: #9a9cc8;
+}
+
+.sw {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 8px;
+  vertical-align: -1px;
+  border-radius: 7px;
+}
+
+.hd {
+  margin: 14px 0 2px 0;
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-align: left;
+  color: #7f82b0;
+}
+
+.mis {
+  margin: 4px 0;
+  font-size: 14px;
+  color: #ffd84d;
 }
