@@ -1,12 +1,15 @@
+/* Orbit Rush - paper, ink and a bit of red.
+   No webfonts, no fancy layout tricks: it has to run on very old phones. */
+
 html, body {
   margin: 0;
   padding: 0;
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: #0b0d22;
-  color: #eef0ff;
-  font-family: Arial, Helvetica, sans-serif;
+  background: #f1e8d6;
+  color: #22201f;
+  font-family: Roboto, "Droid Sans", "Trebuchet MS", Arial, sans-serif;
   -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
   -webkit-user-select: none;
   user-select: none;
@@ -39,201 +42,303 @@ html, body {
   bottom: 0;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  background: rgba(8, 9, 24, 0.86);
+  background: rgba(241, 232, 214, 0.94);
 }
 
 .panel {
-  max-width: 420px;
+  max-width: 400px;
   margin: 0 auto;
-  padding: 5% 18px 28px 18px;
-  text-align: center;
+  padding: 6% 24px 36px 24px;
+  text-align: left;
+}
+
+/* ---------- headings ---------- */
+
+h1, h2, .oscore, .otitle, .omsg, .st b, .nm, .hd {
+  font-family: Georgia, "Droid Serif", "Times New Roman", serif;
 }
 
 h1 {
-  margin: 10px 0 6px 0;
-  font-size: 40px;
-  letter-spacing: 5px;
-  color: #38e8ff;
-  text-shadow: 0 0 12px rgba(56, 232, 255, 0.7);
+  margin: 12px 0 14px 0;
+  font-size: 58px;
+  line-height: 0.95;
+  font-weight: bold;
+  font-style: italic;
+  color: #22201f;
+  -webkit-transform: rotate(-3deg);
+  transform: rotate(-3deg);
+  -webkit-transform-origin: left bottom;
+  transform-origin: left bottom;
+}
+
+h1 span {
+  color: #e4572e;
+  border-bottom: 5px solid #22201f;
 }
 
 h2 {
-  margin: 10px 0 8px 0;
-  font-size: 28px;
-  letter-spacing: 4px;
-  color: #ffd84d;
+  margin: 14px 0 8px 0;
+  font-size: 36px;
+  line-height: 1;
+  font-style: italic;
+  font-weight: bold;
+  -webkit-transform: rotate(-1.5deg);
+  transform: rotate(-1.5deg);
+  -webkit-transform-origin: left bottom;
+  transform-origin: left bottom;
 }
 
 .tag {
-  margin: 6px 0 12px 0;
-  font-size: 13px;
-  color: #9a9cc8;
+  margin: 8px 0 14px 0;
+  max-width: 320px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: #5b564c;
 }
 
-.chips {
-  margin: 8px 0;
+.soft {
+  font-size: 15px;
+  font-style: italic;
+  font-weight: normal;
+  color: #6b665b;
 }
 
-.chip {
+/* ---------- scoreboard ---------- */
+
+.stats {
+  margin: 20px 0 6px 0;
+  border-top: 2px solid #22201f;
+  border-bottom: 2px solid #22201f;
+  padding: 8px 0 6px 0;
+}
+
+.st {
   display: inline-block;
-  margin: 3px 4px;
-  padding: 6px 12px;
-  font-size: 14px;
-  color: #cfd2ff;
-  background: #1b1e45;
-  border-radius: 14px;
+  width: 31%;
+  vertical-align: top;
 }
 
-.chip b {
-  color: #ffe66d;
+.stats.one .st {
+  width: 100%;
+}
+
+.st b {
+  display: block;
+  font-size: 32px;
+  line-height: 1.1;
+}
+
+.st span {
+  display: block;
+  font-size: 13px;
+  font-style: italic;
+  color: #6b665b;
 }
 
 .bar {
   height: 8px;
-  margin: 6px 0 16px 0;
-  background: #1b1e45;
-  border-radius: 4px;
+  margin: 10px 0 22px 0;
+  background: #fbf5e6;
+  border: 2px solid #22201f;
+  border-radius: 8px;
   overflow: hidden;
 }
 
 .fill {
   width: 0;
   height: 8px;
-  background: #38e8ff;
+  background: #1f9e89;
   -webkit-transition: width 0.7s;
   transition: width 0.7s;
 }
 
+/* ---------- buttons ---------- */
+
 button {
-  font-family: Arial, Helvetica, sans-serif;
-  border: 0;
-  color: #fff;
+  font-family: Roboto, "Droid Sans", Arial, sans-serif;
+  color: #22201f;
   cursor: pointer;
   outline: none;
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 button.big {
   display: block;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
   width: 100%;
-  margin: 14px 0 10px 0;
-  padding: 18px 0;
-  font-size: 26px;
+  margin: 18px 0 16px 0;
+  padding: 15px 0 16px 0;
+  font-family: Georgia, "Droid Serif", "Times New Roman", serif;
+  font-size: 30px;
+  font-style: italic;
   font-weight: bold;
-  letter-spacing: 3px;
-  background: #ff3d8b;
-  border-radius: 12px;
-  -webkit-box-shadow: 0 4px 0 #b3225f;
-  box-shadow: 0 4px 0 #b3225f;
+  color: #fff6e6;
+  background: #e4572e;
+  border: 3px solid #22201f;
+  border-radius: 14px;
+  -webkit-box-shadow: 0 6px 0 #22201f;
+  box-shadow: 0 6px 0 #22201f;
 }
 
 button.big:active {
-  background: #e02f78;
+  -webkit-transform: translateY(4px);
+  transform: translateY(4px);
+  -webkit-box-shadow: 0 2px 0 #22201f;
+  box-shadow: 0 2px 0 #22201f;
 }
 
 button.sm {
-  margin: 4px 3px;
-  padding: 11px 12px;
-  font-size: 14px;
-  background: #2e3270;
-  border-radius: 8px;
+  margin: 6px 8px 10px 0;
+  padding: 9px 13px;
+  font-size: 15px;
+  font-weight: bold;
+  background: #fffaf0;
+  border: 2px solid #22201f;
+  border-radius: 10px;
+  -webkit-box-shadow: 0 3px 0 #22201f;
+  box-shadow: 0 3px 0 #22201f;
+}
+
+button.sm:active {
+  -webkit-transform: translateY(2px);
+  transform: translateY(2px);
+  -webkit-box-shadow: 0 1px 0 #22201f;
+  box-shadow: 0 1px 0 #22201f;
 }
 
 button.buy {
-  padding: 10px 12px;
-  min-width: 96px;
+  min-width: 84px;
+  padding: 8px 10px;
   font-size: 14px;
   font-weight: bold;
-  background: #3aa86a;
-  border-radius: 8px;
+  background: #f2b705;
+  border: 2px solid #22201f;
+  border-radius: 9px;
+  -webkit-box-shadow: 0 3px 0 #22201f;
+  box-shadow: 0 3px 0 #22201f;
+}
+
+button.buy:active {
+  -webkit-transform: translateY(2px);
+  transform: translateY(2px);
+  -webkit-box-shadow: 0 1px 0 #22201f;
+  box-shadow: 0 1px 0 #22201f;
 }
 
 button.buy.off {
-  background: #3a3e6a;
-  color: #8a8dbb;
+  color: #8b8576;
+  background: #e6dcc6;
+  border-color: #9a9382;
+  -webkit-box-shadow: 0 3px 0 #9a9382;
+  box-shadow: 0 3px 0 #9a9382;
 }
 
 button.buy.eq {
-  background: #ffd84d;
-  color: #14162b;
+  color: #fff6e6;
+  background: #1f9e89;
 }
 
+/* ---------- game over ---------- */
+
 .otitle {
-  margin-top: 14px;
-  font-size: 18px;
-  letter-spacing: 4px;
-  color: #ff6b8f;
+  display: inline-block;
+  margin: 18px 0 4px 0;
+  padding: 2px 14px 4px 14px;
+  font-size: 34px;
+  font-style: italic;
+  font-weight: bold;
+  color: #e4572e;
+  border: 3px solid #e4572e;
+  border-radius: 6px;
+  -webkit-transform: rotate(-4deg);
+  transform: rotate(-4deg);
 }
 
 .oscore {
-  font-size: 64px;
+  margin-top: 6px;
+  font-size: 88px;
   font-weight: bold;
-  color: #fff;
-  line-height: 1.1;
+  line-height: 1;
+  color: #22201f;
 }
 
 .omsg {
-  min-height: 22px;
-  margin-bottom: 6px;
-  font-size: 17px;
-  font-weight: bold;
-  color: #6dff9a;
+  min-height: 26px;
+  margin: 6px 0 4px 0;
+  font-size: 21px;
+  font-style: italic;
+  color: #12806e;
+}
+
+#dText {
+  font-size: 30px;
+  line-height: 1.2;
 }
 
 .lvl {
-  margin-top: 12px;
+  margin: 14px 0 0 0;
   font-size: 14px;
-  color: #cfd2ff;
+  font-style: italic;
+  color: #5b564c;
+}
+
+.mis {
+  margin: 8px 0;
+  font-size: 14px;
+  font-style: italic;
+  color: #9a5b00;
 }
 
 .rowb {
-  margin: 6px 0;
+  margin: 4px 0;
 }
 
+/* ---------- shop and missions ---------- */
+
 .item {
-  margin: 8px 0;
+  margin: 12px 0;
   padding: 10px 12px;
-  text-align: left;
-  background: #14173a;
-  border-radius: 10px;
   overflow: hidden;
+  background: #fbf5e6;
+  border: 2px solid #22201f;
+  border-radius: 10px;
 }
 
 .item .r {
   float: right;
-  margin-left: 8px;
+  margin: 0 0 6px 10px;
 }
 
 .item .nm {
-  font-size: 16px;
+  font-size: 18px;
   font-weight: bold;
   line-height: 1.2;
 }
 
 .item .ds {
   margin-top: 3px;
-  font-size: 12px;
-  color: #9a9cc8;
+  font-size: 13px;
+  line-height: 1.35;
+  color: #6b665b;
 }
 
 .sw {
   display: inline-block;
   width: 14px;
   height: 14px;
-  margin-right: 8px;
-  vertical-align: -1px;
-  border-radius: 7px;
+  margin-right: 9px;
+  vertical-align: -2px;
+  border: 2px solid #22201f;
+  border-radius: 50%;
 }
 
 .hd {
-  margin: 14px 0 2px 0;
-  font-size: 12px;
-  letter-spacing: 3px;
-  text-align: left;
-  color: #7f82b0;
-}
-
-.mis {
-  margin: 4px 0;
-  font-size: 14px;
-  color: #ffd84d;
+  margin: 22px 0 4px 0;
+  padding-bottom: 3px;
+  font-size: 17px;
+  font-style: italic;
+  color: #5b564c;
+  border-bottom: 2px solid #22201f;
 }
