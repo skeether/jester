@@ -25,21 +25,24 @@
 
   /* ------------------------------------------------------------ data */
   var SKINS = [
-    { name: 'Cyan',   color: '#38e8ff', cost: 0 },
-    { name: 'Pink',   color: '#ff4fa3', cost: 100 },
-    { name: 'Lime',   color: '#9dff3a', cost: 200 },
-    { name: 'Orange', color: '#ff9a2e', cost: 350 },
-    { name: 'Violet', color: '#b48cff', cost: 600 },
-    { name: 'Gold',   color: '#ffd84d', cost: 1000 }
+    { name: 'Teal',  color: '#1f9e89', cost: 0 },
+    { name: 'Sky',   color: '#3d7fd1', cost: 100 },
+    { name: 'Plum',  color: '#8a4f9e', cost: 200 },
+    { name: 'Leaf',  color: '#6aa84f', cost: 350 },
+    { name: 'Slate', color: '#5a5f73', cost: 600 },
+    { name: 'Blush', color: '#e08fa6', cost: 1000 }
   ];
   var SHIELD_COST = [80, 220, 500];
   var BOOST_COST = [60, 180, 450];
-  var ACCENTS = ['#38e8ff', '#6ee86e', '#ffd84d', '#ff9a2e', '#ff4fa3'];
+  var INK = '#22201f', PAPER = '#f1e8d6', CORAL = '#e4572e', SUN = '#f2b705', TEAL = '#1f9e89';
+  var ACCENTS = ['#22201f', '#1f9e89', '#d99a00', '#e4572e', '#b0306a'];
+  var SERIF = 'Georgia, "Droid Serif", "Times New Roman", serif';
+  function fontOf(px, extra) { return (extra ? extra + ' ' : '') + px + 'px ' + SERIF; }
 
   var MISSION_TYPES = [
-    { t: 'gems',  label: 'Collect {n} gems today', targets: [12, 25, 40] },
-    { t: 'score', label: 'Score {n} in one run',   targets: [120, 220, 350] },
-    { t: 'runs',  label: 'Play {n} runs today',    targets: [4, 7, 10] }
+    { t: 'gems',  label: 'collect {n} gems today', targets: [12, 25, 40] },
+    { t: 'score', label: 'score {n} in a single run', targets: [120, 220, 350] },
+    { t: 'runs',  label: 'play {n} runs today',     targets: [4, 7, 10] }
   ];
   var M_REWARD = [25, 45, 70];
 
@@ -293,7 +296,7 @@
     G.gems += 1;
     p = gemXY(g);
     accent = ACCENTS[G.mult - 1];
-    burst(p.x, p.y, '#ffe66d', 8);
+    burst(p.x, p.y, SUN, 8);
     G.pops.push({ x: p.x, y: p.y - 10 * U, txt: '+' + pts, life: 0.7, c: accent });
     beep(520 + Math.min(G.streak, 16) * 40, 0.12, 'triangle', 0.09);
   }
@@ -304,7 +307,7 @@
     G.deadT = 0.7;
     G.shake = 1;
     burst(px, py, SKINS[save.skin].color, 36);
-    burst(px, py, '#ffffff', 10);
+    burst(px, py, INK, 10);
     beep(220, 0.35, 'sawtooth', 0.12, 50);
     vibrate(40);
     finishRun();
@@ -318,7 +321,7 @@
       G.inv = 0.9;
       G.shake = 0.6;
       G.obs.splice(idx, 1);
-      burst(px, py, '#38e8ff', 22);
+      burst(px, py, TEAL, 22);
       beep(300, 0.25, 'square', 0.08, 120);
       vibrate(20);
       return false;
@@ -490,8 +493,8 @@
     $('mCoins').innerHTML = String(save.coins);
     $('mLevel').innerHTML = String(save.level);
     setBar($('mXp'), save.xp / xpNeed(save.level));
-    $('mMiss').innerHTML = 'Daily missions: ' + missionsDoneCount() + '/3 done';
-    $('sndBtn').innerHTML = 'SOUND: ' + (save.sound ? 'ON' : 'OFF');
+    $('mMiss').innerHTML = 'daily missions: ' + missionsDoneCount() + ' of 3 done';
+    $('sndBtn').innerHTML = 'sound: ' + (save.sound ? 'on' : 'off');
   }
 
   function finishRun() {
@@ -529,15 +532,15 @@
     if (!r) { return; }
     $('oScore').innerHTML = String(r.score);
     if (r.newBest && r.prevBest > 0) {
-      msg = 'NEW BEST!';
+      msg = 'new best!';
     } else if (r.newBest) {
-      msg = 'First score set!';
+      msg = 'first score on the board';
     } else {
       diff = r.prevBest - r.score;
       if (diff <= Math.max(15, Math.round(r.prevBest * 0.2))) {
-        msg = 'So close! Only ' + diff + ' from your best!';
+        msg = 'so close, just ' + diff + ' short of your best';
       } else {
-        msg = 'Nice run. Beat ' + r.prevBest + '!';
+        msg = 'your best is ' + r.prevBest + '. go get it.';
       }
     }
     $('oMsg').innerHTML = msg;
@@ -545,13 +548,13 @@
     $('oGems').innerHTML = String(r.gems);
     $('oCoins').innerHTML = String(r.coins);
     $('oLvl').innerHTML = String(save.level);
-    $('oXpTxt').innerHTML = save.xp + ' / ' + xpNeed(save.level) + ' XP';
+    $('oXpTxt').innerHTML = save.xp + ' / ' + xpNeed(save.level) + ' xp';
     setBar($('oXp'), save.xp / xpNeed(save.level));
     if (r.levelUps > 0) {
-      html += '<div class="mis">LEVEL UP! Now level ' + save.level + ' (+' + r.levelCoins + ' coins)</div>';
+      html += '<div class="mis">level up, you are on level ' + save.level + ' (+' + r.levelCoins + ' coins)</div>';
     }
     for (i = 0; i < r.missions.length; i++) {
-      html += '<div class="mis">Mission complete: ' + r.missions[i].label + ' (+' + r.missions[i].reward + ' coins)</div>';
+      html += '<div class="mis">mission done: ' + r.missions[i].label + ' (+' + r.missions[i].reward + ' coins)</div>';
     }
     $('oMis').innerHTML = html;
     if (r.newBest || r.levelUps > 0) { beep(660, 0.12, 'triangle', 0.08); }
@@ -564,35 +567,35 @@
     var html = '', i, s, cost, lvl, label, cls;
     $('sCoins').innerHTML = String(save.coins);
 
-    html += '<div class="hd">UPGRADES</div>';
+    html += '<div class="hd">upgrades</div>';
 
     lvl = save.shield;
     html += '<div class="item"><div class="r">';
     if (lvl >= 3) {
-      html += '<button type="button" class="buy eq">MAX</button>';
+      html += '<button type="button" class="buy eq">maxed</button>';
     } else {
       cost = SHIELD_COST[lvl];
-      html += '<button type="button" class="buy' + (save.coins >= cost ? '' : ' off') + '" data-act="shield">BUY ' + cost + '</button>';
+      html += '<button type="button" class="buy' + (save.coins >= cost ? '' : ' off') + '" data-act="shield">buy ' + cost + '</button>';
     }
-    html += '</div><div class="nm">Start Shield (' + lvl + '/3)</div><div class="ds">Begin each run with ' + lvl + ' shield(s). A shield absorbs one hit.</div></div>';
+    html += '</div><div class="nm">Starting shield (' + lvl + '/3)</div><div class="ds">You begin every run with ' + lvl + ' shield(s). Each one soaks up a hit.</div></div>';
 
     lvl = save.boost;
     html += '<div class="item"><div class="r">';
     if (lvl >= 3) {
-      html += '<button type="button" class="buy eq">MAX</button>';
+      html += '<button type="button" class="buy eq">maxed</button>';
     } else {
       cost = BOOST_COST[lvl];
-      html += '<button type="button" class="buy' + (save.coins >= cost ? '' : ' off') + '" data-act="boost">BUY ' + cost + '</button>';
+      html += '<button type="button" class="buy' + (save.coins >= cost ? '' : ' off') + '" data-act="boost">buy ' + cost + '</button>';
     }
-    html += '</div><div class="nm">Coin Boost (' + lvl + '/3)</div><div class="ds">Coins per gem: ' + (1 + lvl) + '</div></div>';
+    html += '</div><div class="nm">Deep pockets (' + lvl + '/3)</div><div class="ds">Every gem is worth ' + (1 + lvl) + ' coin(s).</div></div>';
 
-    html += '<div class="hd">SKINS</div>';
+    html += '<div class="hd">colours</div>';
     for (i = 0; i < SKINS.length; i++) {
       s = SKINS[i];
       if (save.owned[i]) {
-        if (save.skin === i) { label = 'EQUIPPED'; cls = 'buy eq'; } else { label = 'EQUIP'; cls = 'buy'; }
+        if (save.skin === i) { label = 'using'; cls = 'buy eq'; } else { label = 'use'; cls = 'buy'; }
       } else {
-        label = 'BUY ' + s.cost;
+        label = 'buy ' + s.cost;
         cls = 'buy' + (save.coins >= s.cost ? '' : ' off');
       }
       html += '<div class="item"><div class="r"><button type="button" class="' + cls + '" data-act="skin" data-i="' + i + '">' + label + '</button></div>' +
@@ -647,19 +650,19 @@
       tgt = missionTarget(i);
       done = save.m.done[i];
       html += '<div class="item"><div class="r"><button type="button" class="buy ' + (done ? 'eq' : 'off') + '">' +
-              (done ? 'DONE' : '+' + missionReward(i)) + '</button></div>' +
+              (done ? 'done' : '+' + missionReward(i)) + '</button></div>' +
               '<div class="nm">' + missionLabel(i) + '</div>' +
               '<div class="ds">' + prog + ' / ' + tgt + '</div></div>';
     }
     $('missList').innerHTML = html;
-    $('streakInfo').innerHTML = 'Login streak: ' + Math.max(1, save.streak) + ' day(s). Come back tomorrow for a bigger reward!';
+    $('streakInfo').innerHTML = 'You have shown up ' + Math.max(1, save.streak) + ' day(s) in a row. Come back tomorrow, the reward gets bigger.';
   }
 
   /* daily popup */
   function renderDaily() {
     var nextReward = 15 + 10 * Math.min(dailyStreak + 1, 7);
-    $('dStreak').innerHTML = 'Day ' + dailyStreak;
-    $('dText').innerHTML = '+' + dailyReward + ' coins<br><span style="font-size:13px;color:#9a9cc8;font-weight:normal">Come back tomorrow for +' + nextReward + '</span>';
+    $('dStreak').innerHTML = 'day ' + dailyStreak;
+    $('dText').innerHTML = '+' + dailyReward + ' coins<br><span class="soft">come back tomorrow for +' + nextReward + '</span>';
   }
 
   function click(id, fn) { $(id).addEventListener('click', fn, false); }
@@ -694,18 +697,19 @@
 
   /* ------------------------------------------------------------ drawing */
   function draw() {
-    var i, o, g, a, ahead, alpha, p, x, y, r, sx = 0, sy = 0, accent, skin, k, gs, fs, txt, frac;
+    var i, o, g, a, ahead, alpha, p, x, y, r, d, sx = 0, sy = 0, accent, skin, k, gs, fs, frac;
     var playing = (G.state === 'play' || G.state === 'paused' || G.state === 'dead' || G.state === 'over');
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalAlpha = 1;
-    ctx.fillStyle = '#0b0d22';
+    ctx.fillStyle = PAPER;
     ctx.fillRect(0, 0, W, H);
 
-    ctx.fillStyle = '#ffffff';
+    /* paper grain */
+    ctx.fillStyle = INK;
     for (i = 0; i < stars.length; i++) {
-      ctx.globalAlpha = 0.2 + 0.25 * Math.sin(bgT * 1.5 + stars[i].s);
-      ctx.fillRect(stars[i].x * W, stars[i].y * H, stars[i].r, stars[i].r);
+      ctx.globalAlpha = 0.04 + 0.04 * stars[i].r;
+      ctx.fillRect(stars[i].x * W, stars[i].y * H, stars[i].r + 1, stars[i].r + 1);
     }
     ctx.globalAlpha = 1;
 
@@ -715,29 +719,33 @@
     }
     ctx.save();
     ctx.translate(sx, sy);
+    ctx.lineJoin = 'round';
 
     accent = ACCENTS[G.mult - 1] || ACCENTS[0];
     skin = SKINS[save.skin].color;
 
-    /* rings */
+    /* ring tracks: dashed when idle, solid under the player */
     for (i = 0; i < 2; i++) {
       ctx.beginPath();
       ctx.arc(CX, CY, ringR(i), 0, TAU, false);
       if (playing && G.ring === i) {
-        ctx.globalAlpha = 0.55;
+        if (ctx.setLineDash) { ctx.setLineDash([]); }
+        ctx.globalAlpha = 0.6;
         ctx.strokeStyle = accent;
         ctx.lineWidth = 3;
       } else {
-        ctx.globalAlpha = 0.2;
-        ctx.strokeStyle = '#ffffff';
+        if (ctx.setLineDash) { ctx.setLineDash([3, 8]); }
+        ctx.globalAlpha = 0.5;
+        ctx.strokeStyle = INK;
         ctx.lineWidth = 2;
       }
       ctx.stroke();
     }
+    if (ctx.setLineDash) { ctx.setLineDash([]); }
     ctx.globalAlpha = 1;
 
     if (playing) {
-      /* obstacles */
+      /* obstacles: ink outline, coral fill, little offset shadow */
       for (i = 0; i < G.obs.length; i++) {
         o = G.obs[i];
         ahead = o.pos - G.trav;
@@ -747,20 +755,39 @@
         if (ahead + o.len < 0) { alpha = Math.min(alpha, clamp(1 + (ahead + o.len) * 1.8, 0, 1)); }
         if (alpha <= 0) { continue; }
         a = HALF + ahead;
+        r = ringR(o.ring);
+        d = 3 / r;
+
+        ctx.globalAlpha = alpha * 0.2;
+        ctx.beginPath();
+        ctx.arc(CX + 3, CY + 4, r, a, a + o.len, false);
+        ctx.lineWidth = OW;
+        ctx.strokeStyle = INK;
+        ctx.stroke();
+
         ctx.globalAlpha = alpha;
         ctx.beginPath();
-        ctx.arc(CX, CY, ringR(o.ring), a, a + o.len, false);
-        ctx.lineWidth = OW;
-        ctx.strokeStyle = '#ff3d6b';
+        ctx.arc(CX, CY, r, a - d, a + o.len + d, false);
+        ctx.lineWidth = OW + 6;
+        ctx.strokeStyle = INK;
         ctx.stroke();
-        ctx.lineWidth = OW * 0.35;
-        ctx.strokeStyle = '#ffc2d1';
+
+        ctx.beginPath();
+        ctx.arc(CX, CY, r, a, a + o.len, false);
+        ctx.lineWidth = OW;
+        ctx.strokeStyle = CORAL;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(CX, CY, r - OW * 0.22, a + 0.02, a + o.len - 0.02, false);
+        ctx.lineWidth = Math.max(2, OW * 0.18);
+        ctx.strokeStyle = '#f4977a';
         ctx.stroke();
       }
       ctx.globalAlpha = 1;
 
       /* gems */
-      gs = 6 * U;
+      gs = 6.5 * U;
       for (i = 0; i < G.gemList.length; i++) {
         g = G.gemList[i];
         if (g.done) { continue; }
@@ -773,17 +800,20 @@
         x = CX + Math.cos(a) * r;
         y = CY + Math.sin(a) * r;
         ctx.globalAlpha = alpha;
-        ctx.fillStyle = '#ffe66d';
         ctx.beginPath();
         ctx.moveTo(x, y - gs);
         ctx.lineTo(x + gs, y);
         ctx.lineTo(x, y + gs);
         ctx.lineTo(x - gs, y);
         ctx.closePath();
+        ctx.fillStyle = SUN;
         ctx.fill();
-        ctx.fillStyle = '#fff7c2';
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = INK;
+        ctx.stroke();
+        ctx.fillStyle = PAPER;
         ctx.beginPath();
-        ctx.arc(x, y, gs * 0.35, 0, TAU, false);
+        ctx.arc(x - gs * 0.2, y - gs * 0.25, gs * 0.17, 0, TAU, false);
         ctx.fill();
       }
       ctx.globalAlpha = 1;
@@ -794,7 +824,7 @@
       for (k = 6; k >= 1; k--) {
         a = HALF - k * 0.07;
         r = G.rad;
-        ctx.globalAlpha = 0.5 - k * 0.07;
+        ctx.globalAlpha = 0.45 - k * 0.06;
         ctx.fillStyle = skin;
         ctx.beginPath();
         ctx.arc(CX + Math.cos(a) * r, CY + Math.sin(a) * r, Math.max(1, PR * (1 - k * 0.12)), 0, TAU, false);
@@ -802,32 +832,34 @@
       }
       ctx.globalAlpha = 1;
       if (!(G.inv > 0 && Math.floor(G.inv * 14) % 2 === 0)) {
+        ctx.fillStyle = INK;
+        ctx.beginPath();
+        ctx.arc(CX, CY + G.rad, PR + 2.5, 0, TAU, false);
+        ctx.fill();
         ctx.fillStyle = skin;
         ctx.beginPath();
         ctx.arc(CX, CY + G.rad, PR, 0, TAU, false);
         ctx.fill();
-        ctx.fillStyle = '#ffffff';
+        ctx.fillStyle = PAPER;
         ctx.beginPath();
-        ctx.arc(CX, CY + G.rad, PR * 0.4, 0, TAU, false);
+        ctx.arc(CX - PR * 0.3, CY + G.rad - PR * 0.3, PR * 0.28, 0, TAU, false);
         ctx.fill();
       }
       if (G.shield > 0 && playing) {
-        ctx.strokeStyle = '#38e8ff';
-        ctx.lineWidth = 2;
-        ctx.globalAlpha = 0.8;
+        ctx.strokeStyle = TEAL;
+        ctx.lineWidth = 3;
         ctx.beginPath();
-        ctx.arc(CX, CY + G.rad, PR * 1.8, 0, TAU, false);
+        ctx.arc(CX, CY + G.rad, PR * 1.9, 0, TAU, false);
         ctx.stroke();
-        ctx.globalAlpha = 1;
       }
     }
 
-    /* particles and pops */
+    /* confetti bits */
     for (i = 0; i < G.parts.length; i++) {
       p = G.parts[i];
       ctx.globalAlpha = clamp(p.life * 2, 0, 1);
       ctx.fillStyle = p.c;
-      ctx.fillRect(p.x - 2, p.y - 2, 4, 4);
+      ctx.fillRect(p.x - 2.5, p.y - 2.5, 5, 5);
     }
     ctx.globalAlpha = 1;
 
@@ -837,58 +869,57 @@
     fs = Math.round(clamp(Math.min(W, H) * 0.1, 24, 48));
     ctx.textAlign = 'center';
     if (G.state === 'play' || G.state === 'paused' || G.state === 'dead') {
-      /* best progress line */
       if (G.bestAtStart > 0) {
         frac = clamp(G.score / G.bestAtStart, 0, 1);
-        ctx.fillStyle = 'rgba(255,255,255,0.12)';
-        ctx.fillRect(0, 0, W, 4);
+        ctx.fillStyle = 'rgba(34,32,31,0.12)';
+        ctx.fillRect(0, 0, W, 5);
         ctx.fillStyle = accent;
-        ctx.fillRect(0, 0, W * frac, 4);
+        ctx.fillRect(0, 0, W * frac, 5);
       }
-      ctx.font = 'bold ' + fs + 'px Arial, sans-serif';
-      ctx.fillStyle = '#ffffff';
-      ctx.fillText(String(G.score), W / 2, fs + 16);
+      ctx.font = fontOf(fs, 'bold');
+      ctx.fillStyle = INK;
+      ctx.fillText(String(G.score), W / 2, fs + 18);
       if (G.mult > 1) {
-        ctx.font = 'bold ' + Math.round(fs * 0.55) + 'px Arial, sans-serif';
+        ctx.font = fontOf(Math.round(fs * 0.55), 'italic bold');
         ctx.fillStyle = accent;
-        ctx.fillText('x' + G.mult + ' COMBO', W / 2, fs + 16 + Math.round(fs * 0.6));
+        ctx.fillText('x' + G.mult + ' combo', W / 2, fs + 18 + Math.round(fs * 0.6));
       }
       if (G.bestAtStart > 0 && G.score > G.bestAtStart && Math.floor(bgT * 3) % 2 === 0) {
-        ctx.font = 'bold ' + Math.round(fs * 0.45) + 'px Arial, sans-serif';
-        ctx.fillStyle = '#6dff9a';
-        ctx.fillText('NEW BEST!', W / 2, fs + 16 + Math.round(fs * 1.1));
+        ctx.font = fontOf(Math.round(fs * 0.5), 'italic bold');
+        ctx.fillStyle = TEAL;
+        ctx.fillText('new best!', W / 2, fs + 18 + Math.round(fs * 1.15));
       }
-      ctx.font = 'bold ' + Math.round(fs * 0.45) + 'px Arial, sans-serif';
+      ctx.font = fontOf(Math.round(fs * 0.5), 'italic');
+      ctx.fillStyle = INK;
+      ctx.globalAlpha = 0.7;
       ctx.textAlign = 'left';
-      ctx.fillStyle = '#38e8ff';
-      ctx.fillText('SHIELD ' + G.shield, 12, H - 14);
+      ctx.fillText('shields ' + G.shield, 14, H - 16);
       ctx.textAlign = 'right';
-      ctx.fillStyle = '#ffe66d';
-      ctx.fillText('GEMS ' + G.gems, W - 12, H - 14);
+      ctx.fillText('gems ' + G.gems, W - 14, H - 16);
       ctx.textAlign = 'center';
+      ctx.globalAlpha = 1;
 
       if (save.runs === 0 && G.t < 4 && G.state === 'play') {
-        ctx.font = 'bold ' + Math.round(fs * 0.5) + 'px Arial, sans-serif';
-        ctx.fillStyle = '#ffffff';
-        ctx.fillText('TAP TO SWITCH RINGS', W / 2, H - Math.round(H * 0.1));
+        ctx.font = fontOf(Math.round(fs * 0.55), 'italic');
+        ctx.fillStyle = INK;
+        ctx.fillText('tap to hop between the rings', W / 2, H - Math.round(H * 0.1));
       }
       if (G.state === 'paused') {
-        ctx.fillStyle = 'rgba(8,9,24,0.7)';
+        ctx.fillStyle = 'rgba(241,232,214,0.88)';
         ctx.fillRect(0, 0, W, H);
-        ctx.font = 'bold ' + Math.round(fs * 0.7) + 'px Arial, sans-serif';
-        ctx.fillStyle = '#ffffff';
-        ctx.fillText('PAUSED', W / 2, H / 2 - 10);
-        ctx.font = 'bold ' + Math.round(fs * 0.45) + 'px Arial, sans-serif';
-        ctx.fillText('TAP TO RESUME', W / 2, H / 2 + fs * 0.6);
+        ctx.font = fontOf(Math.round(fs * 0.9), 'italic bold');
+        ctx.fillStyle = INK;
+        ctx.fillText('paused', W / 2, H / 2 - 6);
+        ctx.font = fontOf(Math.round(fs * 0.5), 'italic');
+        ctx.fillText('tap to carry on', W / 2, H / 2 + fs * 0.7);
       }
     }
     for (i = 0; i < G.pops.length; i++) {
       p = G.pops[i];
-      txt = p.txt;
       ctx.globalAlpha = clamp(p.life * 2, 0, 1);
-      ctx.font = 'bold ' + Math.round(fs * 0.5) + 'px Arial, sans-serif';
+      ctx.font = fontOf(Math.round(fs * 0.55), 'bold');
       ctx.fillStyle = p.c;
-      ctx.fillText(txt, p.x, p.y);
+      ctx.fillText(p.txt, p.x, p.y);
     }
     ctx.globalAlpha = 1;
   }
