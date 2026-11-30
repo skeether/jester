@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Lights Out</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <h1>LIGHTS OUT</h1>
+  <p class="sub">Turn off every light. Tapping a cell flips it and its 4 neighbours.</p>
+
+  <div id="stats">
+    <span class="stat">Moves: <b id="moves">0</b></span>
+    <span class="stat">Par: <b id="par">0</b></span>
+    <span class="stat">Best: <b id="best">-</b></span>
+  </div>
+
+  <div id="board"></div>
+
+  <div id="msg">&nbsp;</div>
+
+  <div class="row">
+    <button type="button" id="size3" class="size">3x3</button>
+    <button type="button" id="size4" class="size">4x4</button>
+    <button type="button" id="size5" class="size">5x5</button>
+    <button type="button" id="size6" class="size">6x6</button>
+  </div>
+  <div class="row">
+    <button type="button" id="newBtn" class="action">New puzzle</button>
+    <button type="button" id="resetBtn" class="action">Restart</button>
+    <button type="button" id="hintBtn" class="action">Hint</button>
+  </div>
+</div>
+<noscript><p style="color:#fff;text-align:center">Please enable JavaScript to play.</p></noscript>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #14162b;
+  color: #e8e8f5;
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#app {
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 12px 16px 24px 16px;
+  text-align: center;
+}
+
+h1 {
+  margin: 8px 0 4px 0;
+  font-size: 28px;
+  letter-spacing: 4px;
+  color: #ffd84d;
+}
+
+.sub {
+  margin: 0 0 10px 0;
+  font-size: 13px;
+  color: #9a9cc0;
+}
+
+#stats {
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+
+.stat {
+  display: inline-block;
+  margin: 0 8px;
+}
+
+#board {
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.cell {
+  float: left;
+  margin: 3px;
+  background: #2a2d52;
+  border-radius: 8px;
+  -webkit-transition: background-color 0.15s;
+  transition: background-color 0.15s;
+  cursor: pointer;
+}
+
+.cell.on {
+  background: #ffd84d;
+  -webkit-box-shadow: 0 0 14px #ffb300;
+  box-shadow: 0 0 14px #ffb300;
+}
+
+.cell.hint {
+  outline: 3px solid #4de1ff;
+}
+
+#msg {
+  height: 24px;
+  margin: 12px 0 8px 0;
+  font-size: 17px;
+  font-weight: bold;
+  color: #6dff9a;
+}
+
+.row {
+  margin: 8px 0;
+}
+
+button {
+  margin: 3px;
+  padding: 10px 14px;
+  font-size: 15px;
+  color: #fff;
+  background: #3a3e7a;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button.action {
+  background: #5a4bd1;
+}
+
+button.size.active {
+  background: #ffd84d;
+  color: #14162b;
+  font-weight: bold;
+}
