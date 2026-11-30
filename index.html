@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#0b0d22">
+<meta name="theme-color" content="#f1e8d6">
 <title>Orbit Rush</title>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -13,74 +13,75 @@
 
   <div id="menu" class="ov">
     <div class="panel">
-      <h1>ORBIT RUSH</h1>
-      <div class="tag">Tap to switch rings. Dodge the red. Grab gems.</div>
-      <div class="chips">
-        <span class="chip">Best <b id="mBest">0</b></span>
-        <span class="chip">Coins <b id="mCoins">0</b></span>
-        <span class="chip">Lv <b id="mLevel">1</b></span>
+      <h1>orbit<br><span>rush</span></h1>
+      <p class="tag">A one-thumb game. Tap to hop between the two rings, stay away from the red bits, scoop up the gems.</p>
+
+      <div class="stats">
+        <div class="st"><b id="mBest">0</b><span>best</span></div><div class="st"><b id="mCoins">0</b><span>coins</span></div><div class="st"><b id="mLevel">1</b><span>level</span></div>
       </div>
       <div class="bar"><div id="mXp" class="fill"></div></div>
-      <button type="button" id="playBtn" class="big">PLAY</button>
+
+      <button type="button" id="playBtn" class="big">play</button>
+
       <div class="rowb">
-        <button type="button" id="shopBtn" class="sm">SHOP</button>
-        <button type="button" id="missBtn" class="sm">MISSIONS</button>
-        <button type="button" id="sndBtn" class="sm">SOUND: ON</button>
+        <button type="button" id="shopBtn" class="sm">shop</button><button type="button" id="missBtn" class="sm">missions</button><button type="button" id="sndBtn" class="sm">sound: on</button>
       </div>
-      <div id="mMiss" class="tag"></div>
+      <p id="mMiss" class="tag"></p>
     </div>
   </div>
 
   <div id="over" class="ov">
     <div class="panel">
-      <div id="oTitle" class="otitle">GAME OVER</div>
+      <div id="oTitle" class="otitle">ouch.</div>
       <div id="oScore" class="oscore">0</div>
       <div id="oMsg" class="omsg">&nbsp;</div>
-      <div class="chips">
-        <span class="chip">Best <b id="oBest">0</b></span>
-        <span class="chip">Gems <b id="oGems">0</b></span>
-        <span class="chip">Coins +<b id="oCoins">0</b></span>
+
+      <div class="stats">
+        <div class="st"><b id="oBest">0</b><span>best</span></div><div class="st"><b id="oGems">0</b><span>gems</span></div><div class="st"><b id="oCoins">0</b><span>coins won</span></div>
       </div>
-      <div class="lvl">Level <b id="oLvl">1</b> &nbsp; <span id="oXpTxt"></span></div>
+
+      <div class="lvl">level <b id="oLvl">1</b> &middot; <span id="oXpTxt"></span></div>
       <div class="bar"><div id="oXp" class="fill"></div></div>
       <div id="oMis"></div>
-      <button type="button" id="againBtn" class="big">PLAY AGAIN</button>
+
+      <button type="button" id="againBtn" class="big">again</button>
       <div class="rowb">
-        <button type="button" id="oMenuBtn" class="sm">MENU</button>
-        <button type="button" id="oShopBtn" class="sm">SHOP</button>
+        <button type="button" id="oMenuBtn" class="sm">menu</button><button type="button" id="oShopBtn" class="sm">shop</button>
       </div>
     </div>
   </div>
 
   <div id="shop" class="ov">
     <div class="panel">
-      <h2>SHOP</h2>
-      <div class="chips"><span class="chip">Coins <b id="sCoins">0</b></span></div>
+      <h2>the shop</h2>
+      <div class="stats one">
+        <div class="st"><b id="sCoins">0</b><span>coins in your pocket</span></div>
+      </div>
       <div id="shopList"></div>
-      <button type="button" id="shopBack" class="big">BACK</button>
+      <button type="button" id="shopBack" class="big">back</button>
     </div>
   </div>
 
   <div id="miss" class="ov">
     <div class="panel">
-      <h2>DAILY MISSIONS</h2>
-      <div class="tag">New missions every day. Rewards are paid automatically.</div>
+      <h2>today's missions</h2>
+      <p class="tag">They change every day. Rewards land in your pocket on their own.</p>
       <div id="missList"></div>
-      <div id="streakInfo" class="tag"></div>
-      <button type="button" id="missBack" class="big">BACK</button>
+      <p id="streakInfo" class="tag"></p>
+      <button type="button" id="missBack" class="big">back</button>
     </div>
   </div>
 
   <div id="daily" class="ov">
     <div class="panel">
-      <h2>DAILY REWARD</h2>
-      <div id="dStreak" class="oscore">Day 1</div>
+      <h2>welcome back</h2>
+      <div id="dStreak" class="oscore">day 1</div>
       <div id="dText" class="omsg"></div>
-      <button type="button" id="claimBtn" class="big">CLAIM</button>
+      <button type="button" id="claimBtn" class="big">take it</button>
     </div>
   </div>
 </div>
-<noscript><p style="color:#fff;text-align:center;position:absolute;top:40%;left:0;right:0">Please enable JavaScript to play.</p></noscript>
+<noscript><p style="color:#22201f;text-align:center;position:absolute;top:40%;left:0;right:0">Please turn JavaScript on to play.</p></noscript>
 <script src="game.js"></script>
 </body>
 </html>
